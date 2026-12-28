@@ -1,5 +1,6 @@
 
-name: JadeML APK Builder
+
+name: JadeML2025 APK Builder
 
 on:
   workflow_dispatch:
@@ -30,19 +31,23 @@ jobs:
       - name: Build APK
         run: gradle --no-daemon assembleDebug
 
+      - name: Rename APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk JadeML2025.apk
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: JadeML-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: JadeML2025
+          path: JadeML2025.apk
           compression-level: 0
 
       - name: Publish APK Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: jademl-${{ github.run_number }}
-          name: JadeML APK Build ${{ github.run_number }}
-          files: app/build/outputs/apk/debug/*.apk
+          name: JadeML2025 Build ${{ github.run_number }}
+          files: JadeML2025.apk
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
